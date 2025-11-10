@@ -1,0 +1,31 @@
+ Implement an asynchronous function runTasks(tasks, limit, retries)
+that executes a list of asynchronous tasks with controlled concurrency and retry logic.
+Requirements
+tasks — an array of asynchronous functions (each returns a Promise).
+limit — the maximum number of tasks that can be running at the same time.
+retries — the number of times to retry a task if it fails.
+The function should:
+Execute at most limit tasks in parallel.
+If a task fails, retry it up to retries times before marking it as failed.
+Resolve when all tasks complete successfully.
+Reject immediately if any task fails even after all retries.
+Preserve the original order of task results.
+
+. Create a web page that allows the user to:
+Select a date and time.
+Choose a timezone (their local timezone or any region).
+When they click “Convert”, display the converted time for multiple global regions 
+(e.g., New York, London, Dubai, Tokyo, Sydney, etc.).
+Example Flow
+Input:
+Selected datetime: 2025-11-10T09:30
+Selected timezone: Asia/Kolkata
+Output:
+ 
+Region	Timezone	Local Time
+India	Asia/Kolkata	2025-11-10 09:30
+USA (New York)	America/New_York	2025-11-10 00:00
+UK (London)	Europe/London	2025-11-10 05:00
+UAE (Dubai)	Asia/Dubai	2025-11-10 08:00
+Japan (Tokyo)	Asia/Tokyo	2025-11-10 13:00
+Australia (Sydney)	Australia/Sydney	2025-11-10 15:00

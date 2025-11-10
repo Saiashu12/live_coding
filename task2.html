@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Timezones</title>
+  </head>
+  <body>
+    <h2>Time Converter</h2>
+    <label>Select date and time:</label>
+    <input type="datetime-local" id="date-time"><br><br>
+
+    <select id="timez">
+      <option value="Asia/Kolkata">Asia/Kolkata</option>
+      <option value="America/New_York">America/New_York</option>
+      <option value="Europe/London">Europe/London</option>
+      <option value="Asia/Dubai">Asia/Dubai</option>
+      <option value="Asia/Tokyo">Asia/Tokyo</option>
+      <option value="Australia/Sydney">Australia/Sydney</option>
+    </select>
+    <br><br>
+
+    <button onclick="convertTime()">Convert</button>
+
+    <h3>Converted time:</h3>
+    <div id="result"></div>
+
+    <script>
+      function convertTime() {
+        const inp = document.getElementById('date-time');
+        const selectedZone = document.getElementById('timez').value;
+
+        if (!inp.value) {
+          alert("Please select date and time");
+          return;
+        }
+
+        const date = new Date(inp.value);
+
+        const regions = [
+          { name: "India", zone: "Asia/Kolkata" },
+          { name: "USA (New York)", zone: "America/New_York" },
+          { name: "UK", zone: "Europe/London" },
+          { name: "UAE", zone: "Asia/Dubai" },
+          { name: "Japan", zone: "Asia/Tokyo" },
+          { name: "Australia", zone: "Australia/Sydney" },
+        ];
+
+        let out = "<table border='1' cellpadding='5'><tr><th>Region</th><th>TimeZone</th><th>Converted Time</th></tr>";
+
+        regions.forEach(r => {
+          const time = new Intl.DateTimeFormat('en-GB', {
+            timeZone: r.zone,
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          }).format(date);
+
+          out += `<tr><td>${r.name}</td><td>${r.zone}</td><td>${time}</td></tr>`;
+        });
+
+        out += "</table>";
+
+        document.getElementById("result").innerHTML = out;
+      }
+    </script>
+  </body>
+</html>
